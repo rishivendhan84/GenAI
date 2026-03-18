@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* H&C Chat Widget Styles */
+#hc-chat-widget-root {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.hc-chat-bubble {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #000000, #1a1a1a);
+  border: 2px solid #C4A77D;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hc-chat-bubble:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+.hc-chat-window {
+  width: 380px;
+  height: 580px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  background: #FFF8F0;
+}
+
+@media (max-width: 480px) {
+  #hc-chat-widget-root {
+    bottom: 0;
+    right: 0;
+    left: 0;
+  }
+  .hc-chat-window {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+}
+
+/* Typewriter animation */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.hc-typing-cursor::after {
+  content: '▋';
+  animation: blink 1s infinite;
+  color: #C4A77D;
+}
+
+/* Scrollbar styling */
+.hc-messages-container::-webkit-scrollbar {
+  width: 4px;
+}
+.hc-messages-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.hc-messages-container::-webkit-scrollbar-thumb {
+  background: #C4A77D;
+  border-radius: 4px;
+}

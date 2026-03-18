@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"C:\\\\Users\\\\Rishi\\\\Desktop\\\\Gen AI Lab\\\\Agents & Tools\\\\HC_chatbot_GenAI\" -type f -name \"*\")"
+    ]
+  }
+}
